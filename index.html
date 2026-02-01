@@ -65,20 +65,27 @@
 
 <!-- ========== GENRE CHIPS ========== -->
 <section class="genres-bar">
-  <button class="genre active">All</button>
-  <button class="genre">Action</button>
-  <button class="genre">Comedy</button>
-  <button class="genre">Drama</button>
-  <button class="genre">Romance</button>
-  <button class="genre">Horror</button>
-  <button class="genre">Sci-Fi</button>
+  <button class="genre active" data-id="all">All</button>
+  <button class="genre" data-id="28">Action</button>
+  <button class="genre" data-id="35">Comedy</button>
+  <button class="genre" data-id="18">Drama</button>
+  <button class="genre" data-id="10749">Romance</button>
+  <button class="genre" data-id="27">Horror</button>
+  <button class="genre" data-id="878">Sci-Fi</button>
 </section>
+
 
 <!-- ========== FAVORITES ========== -->
 <section class="movies-section favorite">
   <h2>Your Favorites</h2>
   <div class="movies-row"></div>
 </section>
+
+<section class="movies-section genre-results hidden">
+  <h2 id="genreTitle">Genre</h2>
+  <div class="movies-row" id="genreRow"></div>
+</section>
+
 
 <!-- ========== TRENDING ========== -->
 <section class="movies-section trending">

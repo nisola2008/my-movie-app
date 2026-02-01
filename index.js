@@ -9,6 +9,12 @@ const trending_row = document.querySelector('.trending .movies-row');
 const popular_row = document.querySelector('.popular .movies-row');
 
 const popup_container = document.querySelector('.popup-container');
+const genreBtns = document.querySelectorAll('.genre');
+const genreSection = document.querySelector('.genre-results');
+const genreRow = document.getElementById('genreRow');
+const genreTitle = document.getElementById('genreTitle');
+const trending_el = document.querySelector('.trending .movies-grid')
+
 
 /* ================= HERO ================= */
 const hero = document.querySelector('.hero');
@@ -74,7 +80,12 @@ async function get_popular_movies() {
   const data = await fetchJSON(`https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`);
   return data.results;
 }
-
+async function get_movies_by_genre(genreId) {
+  const data = await fetchJSON(
+    `https://api.themoviedb.org/3/discover/movie?api_key=${API_KEY}&with_genres=${genreId}`
+  );
+  return data.results;
+}
 async function get_movies_by_search(query) {
   const data = await fetchJSON(`https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${query}`);
   return data.results;
@@ -89,6 +100,8 @@ async function get_movie_trailer(id) {
   const data = await fetchJSON(`https://api.themoviedb.org/3/movie/${id}/videos?api_key=${API_KEY}`);
   return data.results.length ? data.results[0].key : null;
 }
+
+
 
 /* ================= RENDER ================= */
 function createCard(movie) {
@@ -136,7 +149,12 @@ async function show_popup(movie_id) {
         <div class="popup-poster">
           <img src="${image_path + movie.poster_path}">
         </div>
-        <div class="fav-btn"><i class="fa-solid fa-heart"></i> Add to Favorites</div>
+        <div class="fav">
+       <span class="heart-icon">
+       <i class="fa-solid fa-heart"></i>
+       </span>
+        <p> Add to Favorites</p>
+        </div>
       </div>
 
       <div>
@@ -163,18 +181,32 @@ async function show_popup(movie_id) {
         }
       </div>
     </div>
-  `;
-
+  `
   popup_container.querySelector('.close').addEventListener('click', () => {
     popup_container.classList.remove('show-popup');
   });
+ const heart_icon = popup_container.querySelector('.heart-icon');
+
+// keep heart red if already in favorites
+if (get_LS().includes(movie_id)) {
+  heart_icon.classList.add('change-color');
 }
 
+heart_icon.addEventListener('click', () => {
+  if (heart_icon.classList.contains('change-color')) {
+    remove_LS(movie_id);
+  } else {
+    add_to_LS(movie_id);
+  }
+  heart_icon.classList.toggle('change-color');
+  fetch_favorite_movies();
+});
+fetch_favorite_movies()
+}
 /* ================= FAVORITES (LOCAL STORAGE) ================= */
 function get_LS() {
   return JSON.parse(localStorage.getItem('movie-id')) || [];
 }
-
 function add_to_LS(id) {
   const ids = get_LS();
   if (!ids.includes(id)) localStorage.setItem('movie-id', JSON.stringify([...ids, id]));
@@ -202,6 +234,23 @@ btn.addEventListener('click', async () => {
   const data = await get_movies_by_search(input.value);
   renderRow(trending_row, data);
 });
+genreBtns.forEach(btn => {
+  btn.addEventListener('click', async () => {
+    genreBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (btn.dataset.id === 'all') {
+      fetch_favorites();
+      return;
+    }
+
+    const movies = await get_movies_by_genre(btn.dataset.id);
+    genreTitle.textContent = `${btn.textContent} Movies`;
+    genreSection.classList.remove('hidden');
+    renderRow(genreRow, movies);
+  });
+});
+
 
 /* ================= INIT ================= */
 async function init() {
@@ -216,3 +265,34 @@ async function init() {
 }
 
 init();
+add_to_dom_trending()
+    async function add_to_dom_trending () {
+
+        const data = await get_trending_movies()
+        console.log(data)
+       
+        //this will give us only 20 results of trending movies
+        trending_el.innerHTML = data.slice(0, 20).map(e => {
+            return `
+             <div class="card" data-id="${e.id}">
+                <div class="img">
+                <img src="${image_path + e.poster_path}" alt="">
+                </div>
+                <div class="info">
+                    <h2>${e.title}</h2>
+                    <div class="single-info">
+                        <span>Rate:</span>
+                        <span>${e.vote_average}</span>
+                    </div>
+                    <div class="single-info">
+                        <span>Release Date:</span>
+                        <span>${e.release_date}</span>
+                    </div>
+                </div>
+            </div>
+            `
+        }). join('');
+        
+  const cards = trending_el.querySelectorAll('.card');
+  add_click_effect_to_card(cards);
+    }

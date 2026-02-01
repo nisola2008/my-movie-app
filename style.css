@@ -177,6 +177,14 @@ body {
   background: black;
   color: white;
 }
+.genre-results {
+  padding: 1.5rem 2rem;
+}
+
+.genre-results.hidden {
+  display: none;
+}
+
 
 /* ===== MOVIE ROWS ===== */
 .movies-section {
@@ -313,17 +321,39 @@ body {
   height: 100%;
   object-fit: cover;
 }
-
-.popup .fav-btn {
+.popup .heart_icon {
   margin-top: .8rem;
   display: inline-flex;
   align-items: center;
   gap: .5rem;
+  color: black;
+}
+.fav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.heart-icon {
+  cursor: pointer;
+}
+
+.heart-icon i {
   color: white;
+  font-size: 22px;
+  transition: color 0.25s ease, transform 0.15s ease;
 }
-.fav-btn i {
-    cursor: pointer;
+
+.heart-icon.change-color i {
+  color: red;
 }
+
+.heart-icon:hover i {
+  transform: scale(1.15);
+}
+
 .wow {
     color: #ff9f43;
 }
