@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movies APP</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+</head>
+<body>
+
+ <div class="auth-overlay hidden" id="authOverlay">
+  <div class="auth-box">
+    <h2 id="authTitle">Login</h2>
+
+    <div class="auth-tabs">
+      <button class="active" id="loginTab">Login</button>
+      <button id="signupTab">Sign Up</button>
+    </div>
+
+    <form id="loginForm" class="auth-form">
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="signupForm" class="auth-form hidden">
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Create Account</button>
+    </form>
+
+    <span class="auth-close"><i class="fa-solid fa-x"></i></span>
+  </div>
+</div>
+
+<!-- ========== NAVBAR ========== -->
+<header class="navbar">
+  <h1 class="logo">DON <span class="wow">MOVIESHOUSE</span></h1>
+
+  <div class="search">
+    <input type="text" placeholder="Search movies...">
+    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+
+  <div class="nav-actions">
+    <button class="login-btn">Login</button>
+    <img src="https://i.pravatar.cc/100?img=5" class="avatar hidden">
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 id="hero-title">Loading...</h1>
+    <p id="hero-overview">Discover trending movies & series</p>
+    <div class="hero-buttons">
+      <button class="play-btn"><i class="fa-solid fa-play"></i> Watch Trailer</button>
+      <button class="info-btn"><i class="fa-solid fa-circle-info"></i> More Info</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GENRE CHIPS ========== -->
+<section class="genres-bar">
+  <button class="genre active">All</button>
+  <button class="genre">Action</button>
+  <button class="genre">Comedy</button>
+  <button class="genre">Drama</button>
+  <button class="genre">Romance</button>
+  <button class="genre">Horror</button>
+  <button class="genre">Sci-Fi</button>
+</section>
+
+<!-- ========== FAVORITES ========== -->
+<section class="movies-section favorite">
+  <h2>Your Favorites</h2>
+  <div class="movies-row"></div>
+</section>
+
+<!-- ========== TRENDING ========== -->
+<section class="movies-section trending">
+  <h2>Trending Now</h2>
+  <div class="movies-row"></div>
+</section>
+
+<!-- ========== POPULAR ========== -->
+<section class="movies-section popular">
+  <h2>Popular Picks</h2>
+  <div class="movies-row"></div>
+</section>
+
+<!-- ========== MOVIE POPUP ========== -->
+<div class="popup-container"></div>
+
+<script src="index.js"></script>
+</body>
+</html>
