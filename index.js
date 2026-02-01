@@ -187,21 +187,24 @@ async function show_popup(movie_id) {
   });
  const heart_icon = popup_container.querySelector('.heart-icon');
 
-// keep heart red if already in favorites
+// set initial state
 if (get_LS().includes(movie_id)) {
   heart_icon.classList.add('change-color');
 }
 
-heart_icon.addEventListener('click', () => {
+heart_icon.addEventListener('click', async (e) => {
+  e.stopPropagation();
+
   if (heart_icon.classList.contains('change-color')) {
     remove_LS(movie_id);
+    heart_icon.classList.remove('change-color');
+    remove_favorite_card(movie_id);
   } else {
     add_to_LS(movie_id);
+    heart_icon.classList.add('change-color');
+    add_favorite_card(movie);
   }
-  heart_icon.classList.toggle('change-color');
-  fetch_favorite_movies();
 });
-fetch_favorite_movies()
 }
 /* ================= FAVORITES (LOCAL STORAGE) ================= */
 function get_LS() {
@@ -223,11 +226,22 @@ async function fetch_favorites() {
 
   for (let id of ids) {
     const movie = await get_movie_by_id(id);
-    favorite_row.innerHTML += createCard(movie);
+     add_favorite_card(movie);
   }
 
   add_card_click_events(favorite_row.querySelectorAll('.card'));
 }
+function add_favorite_card(movie) {
+  if (favorite_row.querySelector(`[data-id="${movie.id}"]`)) return;
+  favorite_row.insertAdjacentHTML('afterbegin', createCard(movie));
+  add_card_click_events(favorite_row.querySelectorAll('.card'));
+}
+
+function remove_favorite_card(movie_id) {
+  const card = favorite_row.querySelector(`[data-id="${movie_id}"]`);
+  if (card) card.remove();
+}
+
 
 /* ================= SEARCH ================= */
 btn.addEventListener('click', async () => {
