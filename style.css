@@ -202,21 +202,21 @@ body {
 .movies-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.5rem;
     padding: 1rem;
 }
 
 
 /* ===== MOVIE CARD ===== */
 .card {
-    width: clamp(160px, 95vw, 250px);
+    width: clamp(160px, 95vw, 220px);
     box-shadow: 0 0 .5rem green;
     outline: 2px solid rgba(rgb(2, 66, 2));
     overflow: hidden;
     color: #fff;
     cursor: pointer;
     border-radius: .5rem;
-    margin: 10px;
+    margin: 5px;
 }
 
 .card img {
@@ -352,10 +352,28 @@ body {
   transform: scale(1.15);
 }
 
-.wow {
-    color: #ff9f43;
+.type {
+  font-size: 20px;
+   background: linear-gradient(  90deg,
+   #ff004d,
+   #ff7300,
+   #ffd500,
+   #00c853,
+   #00b0ff,
+   #6a00ff,
+   #ff00d4,
+   #ff004d);
+   background-size: 200% 200%;
+   -webkit-background-clip: text;
+   background-clip: text;
+   color: transparent;
+   animation: rainbow 3s linear infinite;
 }
-
+@keyframes rainbow {
+  0% {
+    background-position: 200% 0;
+  }
+}
 .popup h1 {
   font-size: 1.8rem;
   font-weight: 800;
@@ -495,25 +513,3 @@ display: flex;
   cursor: pointer;
 }
 
-/* ===== MOBILE ===== */
-@media (max-width: 700px) {
-  .hero {
-    height: 60vh;
-  }
-
-  .hero-content {
-    padding: 2rem 1.5rem;
-  }
-
-  .popup {
-    grid-template-columns: 1fr;
-  }
-
-  .popup iframe {
-    height: 220px;
-  }
-
-  .search input {
-    width: 120px;
-  }
-}
