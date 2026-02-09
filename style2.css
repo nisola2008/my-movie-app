@@ -1,0 +1,214 @@
+/* ===============================
+   📱 MOBILE (max-width: 600px)
+================================ */
+@media (max-width: 600px) {
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    flex-direction: column;
+    gap: .8rem;
+    padding: .8rem 1rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .search input {
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .login-btn {
+    padding: .35rem .8rem;
+    font-size: 14px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    height: 65vh;
+  }
+
+  .hero-content {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: .9rem;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .hero-buttons button {
+    padding: .6rem 1rem;
+    font-size: .85rem;
+  }
+
+  /* ===== GENRES BAR ===== */
+  .genres-bar {
+    padding: .8rem 1rem;
+    gap: .5rem;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .genre {
+    padding: .45rem 1.4rem;
+    font-size: .8rem;
+    white-space: nowrap;
+  }
+
+  /* ===== MOVIE GRID ===== */
+  .movies-section {
+    padding: .5rem;
+  }
+
+  .movies-section h2 {
+    font-size: 1.6rem;
+  }
+
+ /* ===== MOVIE GRID (3 PER ROW) ===== */
+ .movies-row {
+   display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .9rem;
+  width: 100%;
+}
+
+
+.card {
+  width: 100%;
+   aspect-ratio: 2 / 3;
+  border-radius: .8rem;
+}
+
+}
+
+.card:hover {
+  transform: scale(1.05) translateY(-4px);
+  box-shadow: 0 0 1rem rgba(0,255,0,.4);
+}
+.card img {
+     height: 100%;
+    object-fit: cover;
+}
+ .card-info h3 {
+    font-size: .75rem;
+  }
+
+  .card-info span {
+    font-size: .65rem;
+  }
+
+  /* ===== POPUP MODAL ===== */
+  .popup-container {
+    padding: 1rem;
+  }
+
+  .popup {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    padding: 1.4rem;
+    border-radius: 1rem;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: popupSlide .35s ease;
+  }
+
+  @keyframes popupSlide {
+    from {
+      transform: translateY(40px) scale(.95);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .popup-poster {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .popup h1 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .popup h3 {
+    font-size: .9rem;
+    text-align: center;
+  }
+
+  .popup .meta {
+    justify-content: center;
+    gap: .7rem;
+    font-size: .75rem;
+  }
+
+  .popup .genres {
+    text-align: center;
+  }
+
+  .popup iframe {
+    height: 200px;
+    max-width: 100%;
+  }
+
+  .fav {
+    justify-content: center;
+  }
+
+  /* ===== AUTH MODAL ===== */
+  .auth-box {
+    width: 92%;
+    max-width: none;
+    padding: 2.2rem 1.5rem;
+    border-radius: 1rem;
+    animation: authPop .35s ease;
+  }
+
+  @keyframes authPop {
+    from {
+      transform: scale(.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .auth-tabs {
+    flex-direction: column;
+  }
+
+  .auth-tabs button {
+    font-size: .85rem;
+  }
+
+  .auth-form input {
+    font-size: .85rem;
+  }
+
+  .auth-form button {
+    font-size: .9rem;
+  }
+
