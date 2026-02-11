@@ -84,8 +84,6 @@ body {
 .hidden {
   display: none !important;
 }
-
-/* ===== HERO ===== */
 .hero {
   position: relative;
   height: 75vh;
@@ -185,9 +183,6 @@ body {
 .genre-results.hidden {
   display: none;
 }
-
-
-/* ===== MOVIE ROWS ===== */
 .movies-section {
   padding: 1.5rem 2rem;
 }
@@ -205,9 +200,6 @@ body {
     gap: 1.5rem;
     padding: 1rem;
 }
-
-
-/* ===== MOVIE CARD ===== */
 .card {
     width: clamp(160px, 95vw, 220px);
     box-shadow: 0 0 .5rem green;
@@ -265,8 +257,6 @@ body {
   font-size: .7rem;
   color: #ddd;
 }
-
-/* ===== POPUP MODAL ===== */
 .popup-container {
   position: fixed;
   inset: 0;

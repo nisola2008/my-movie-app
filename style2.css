@@ -1,9 +1,5 @@
-/* ===============================
-   📱 MOBILE (max-width: 600px)
-================================ */
-@media (max-width: 600px) {
 
-  /* ===== NAVBAR ===== */
+@media (max-width: 600px) {
   .navbar {
     flex-direction: column;
     gap: .8rem;
@@ -16,6 +12,11 @@
 
   .search {
     width: 100%;
+  }
+  .auth-box h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .search input {
@@ -32,8 +33,6 @@
     padding: .35rem .8rem;
     font-size: 14px;
   }
-
-  /* ===== HERO ===== */
   .hero {
     height: 65vh;
   }
@@ -59,8 +58,6 @@
     padding: .6rem 1rem;
     font-size: .85rem;
   }
-
-  /* ===== GENRES BAR ===== */
   .genres-bar {
     padding: .8rem 1rem;
     gap: .5rem;
@@ -73,8 +70,6 @@
     font-size: .8rem;
     white-space: nowrap;
   }
-
-  /* ===== MOVIE GRID ===== */
   .movies-section {
     padding: .5rem;
   }
@@ -83,7 +78,6 @@
     font-size: 1.6rem;
   }
 
- /* ===== MOVIE GRID (3 PER ROW) ===== */
  .movies-row {
    display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -97,9 +91,6 @@
    aspect-ratio: 2 / 3;
   border-radius: .8rem;
 }
-
-}
-
 .card:hover {
   transform: scale(1.05) translateY(-4px);
   box-shadow: 0 0 1rem rgba(0,255,0,.4);
@@ -115,8 +106,6 @@
   .card-info span {
     font-size: .65rem;
   }
-
-  /* ===== POPUP MODAL ===== */
   .popup-container {
     padding: 1rem;
   }
@@ -175,8 +164,6 @@
   .fav {
     justify-content: center;
   }
-
-  /* ===== AUTH MODAL ===== */
   .auth-box {
     width: 92%;
     max-width: none;
@@ -197,7 +184,7 @@
   }
 
   .auth-tabs {
-    flex-direction: column;
+    flex-direction: row;
   }
 
   .auth-tabs button {
@@ -211,4 +198,6 @@
   .auth-form button {
     font-size: .9rem;
   }
+}
+
 
